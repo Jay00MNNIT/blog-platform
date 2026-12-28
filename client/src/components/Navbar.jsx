@@ -1,0 +1,21 @@
+import { Link } from "react-router-dom";
+
+export default function Navbar({ user, onLogout }) {
+  return (
+    <nav style={{ display: "flex", gap: 16, justifyContent: "center", padding: 16 }}>
+      <Link to="/">Home</Link>
+      {user ? (
+        <>
+          <Link to="/new">New post</Link>
+          <span>Hi, {user.name}</span>
+          <button onClick={onLogout}>Logout</button>
+        </>
+      ) : (
+        <>
+          <Link to="/login">Login</Link>
+          <Link to="/signup">Signup</Link>
+        </>
+      )}
+    </nav>
+  );
+}
