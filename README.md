@@ -2,6 +2,10 @@
 
 A full-stack blog application built with React, Node.js, Express and MongoDB.
 
+**Live demo:** https://blog-platform-six-bice.vercel.app
+
+The free backend may take about a minute to wake up on the first visit.
+
 ## Features
 
 - Signup and login with JWT and hashed passwords
