@@ -11,7 +11,7 @@ const PORT = process.env.PORT || 5000;
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://blog-platform-six-brice.vercel.app",
+  "https://blog-platform-six-bice.vercel.app",
 ];
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
