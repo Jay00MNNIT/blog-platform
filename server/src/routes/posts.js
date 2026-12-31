@@ -32,6 +32,12 @@ async function loadOwnPost(req, res, next) {
 router.get("/", async (req, res) => {
   const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
   const filter = { status: "published" };
+  const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
+  if (q) {
+    const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+    filter.$or = [{ title: regex }, { tags: regex }];
+  }
+  
   const [posts, total] = await Promise.all([
     Post.find(filter)
       .sort({ createdAt: -1 })
