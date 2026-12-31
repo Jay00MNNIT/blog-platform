@@ -51,7 +51,7 @@ In a second terminal:
 
 ```bash
 cd client
-npm intall
+npm install
 npm run dev
 ```
 
