@@ -14,6 +14,10 @@ The free backend may take about a minute to wake up on the first visit.
 - Comments on published posts
 - Pagination (10 posts per page)
 - Light and dark mode, following the system setting
+- "My posts" page for drafts and published posts
+- Search by title or tag
+- Login rate limiting (5 failed attempts per 15 minutes)
+- API test for post ownership
 
 ## Tech stack
 
@@ -31,7 +35,11 @@ You need Node.js and a running MongoDB server.
 cd server 
 npm install
 cp .env.example .env
+
 ```
+### Tests
+
+Start the server with a local database, then run `npm test` in a second terminal.
 
 Add a long random secret to `.env`:
 
@@ -71,7 +79,6 @@ Open http://localhost:5173.
 
 ## Planned improvements
 
-- "MY posts" page for drafts
 - Image upload
-- Search and tag filters
 - httpOnly cookies for the login token
+- More API tests
