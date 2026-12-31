@@ -23,10 +23,12 @@ export default function MyPosts() {
             {posts.length === 0 && <p>No posts yet.</p>}
             {posts.map((post) => (
                 <article key={post._id}>
-                    <h2>{post.title}</h2>
-                    <p>
-                        {post.status} | <Link to={`/posts/${post.slug}/edit`}>Edit</Link>
-                    </p>
+                    <h2>
+                        {post.status === "published" ? (
+                            <Link to={`/posts/${post.slug}`}>{post.title}</Link>
+                            ) : (post.title)
+                        }
+                    </h2>
                 </article>
             ))}
         </main>
