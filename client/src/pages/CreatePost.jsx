@@ -12,10 +12,16 @@ export default function CreatePost() {
 
   useEffect(() => {
     if (!slug) return;
-    api(`/posts/${slug}`)
-      .then((data) => setPost(data.post))
+    api("/posts/mine", {
+      headers: { Authorization: `Bearer ${localStorage.getItem("token")}`},
+    })
+      .then((data) => {
+        const found = data.posts.find((p) => p.slug === slug);
+        if (found) setPost(found);
+        else setError("Post not found");
+      })
       .catch((err) => setError(err.message));
-  }, [slug]);
+  });
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -33,7 +39,7 @@ export default function CreatePost() {
         body: JSON.stringify({ ...form, tags }),
       });
       if (form.status === "published") {
-        navigate("/");
+        navigate(form.status === "published" ? "/" : "/my-posts");
       } else {
         e.target.reset();
         setError("Draft saved. It is not shown on the home page.");

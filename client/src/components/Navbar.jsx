@@ -7,6 +7,7 @@ export default function Navbar({ user, onLogout }) {
       {user ? (
         <>
           <Link to="/new">New post</Link>
+          <Link to="/my-posts">My posts</Link>
           <span>Hi, {user.name}</span>
           <button onClick={onLogout}>Logout</button>
         </>

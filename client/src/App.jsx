@@ -5,6 +5,7 @@ import AuthPage from "./pages/AuthPage.jsx";
 import CreatePost from "./pages/CreatePost.jsx";
 import PostPage from "./pages/PostPage.jsx";
 import Navbar from "./components/Navbar.jsx";
+import MyPosts from "./pages/MyPosts.jsx";
 
 function loadUser() {
   try {
@@ -39,6 +40,7 @@ export default function App() {
         <Route path="/posts/:slug/edit" element={user ? <CreatePost key="edit" /> : <Navigate to="/login" replace />} />
         <Route path="/login" element={<AuthPage key="login" mode="login" onAuth={handleAuth} />} />
         <Route path="/signup" element={<AuthPage key="signup" mode="signup" onAuth={handleAuth} />} />
+        <Route path="/my-posts" element={user ? <MyPosts /> : <Navigate to="/login" replace />} />
       </Routes>
     </>
   );
