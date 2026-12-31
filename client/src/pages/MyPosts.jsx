@@ -8,7 +8,7 @@ export default function MyPosts() {
 
     useEffect(() => {
         api("/posts/mine", {
-            headers: { Authorization: `Bearer $ {localStorage.getItem("token)}`},
+            headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         })
             .then((data) => setPosts(data.posts))
             .catch((err) => setError(err.message));
