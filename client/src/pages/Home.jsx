@@ -2,12 +2,13 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
 
-const CATEGORIES = ["ALL", "Tech", "Travel", "Food", "Education"];
+const CATEGORIES = ["General", "Tech", "Travel", "Food", "Education"];
 
 export default function Home() {
   const [params, setParams] = useSearchParams();
   const page = Math.max(Number(params.get("page")) || 1, 1);
   const q = params.get("q") || "";
+  const category = params.get("category") || "";
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
@@ -15,13 +16,13 @@ export default function Home() {
     let ignore = false;
     setData(null);
     setError("");
-    api(`/posts?page=${page}&q=${encodeURIComponent(q)}`)
+    api(`/posts?page=${page}&q=${encodeURIComponent(q)}&category=${category}`)
       .then((result) => !ignore && setData(result))
       .catch((err) => !ignore && setError(err.message));
     return () => {
       ignore = true;
     };
-  }, [page, q]);
+  }, [page, q, category]);
 
   const search = (text) => setParams(text ? { q: text } : {});
 
@@ -45,7 +46,7 @@ export default function Home() {
         
       <div className="chips">
         {CATEGORIES.map((c) => (
-          <button key={c} onClick={() => search(c === "All" ? "" : c.toLowerCase())}>
+          <button key={c} onClick={() => setParams(c === "All" ? {} : { category: c })}>
             {c}
           </button>
         ))}
@@ -64,7 +65,7 @@ export default function Home() {
               <div className="placeholder">📝</div>
             )}
             <div className="card-body">
-              <small>{post.tags[0] ?? "general"}</small>
+              <small>{post.category ?? "General"}</small>
               <h2><Link to={`/posts/${post.slug}`}>{post.title}</Link></h2>
               <p>{post.content.slice(0, 100)}</p>
               <small>
@@ -77,9 +78,9 @@ export default function Home() {
           
       {data?.totalPages > 1 && (
         <nav>
-          <button disabled={page <= 1} onClick={() => setParams({ q, page: page - 1})}>Previous</button>
+          onClick={() => setParams({ q, category, page: page - 1})}
           <span> Page {page} of {data.totalPages} </span>
-          <button disabled={page >= data.totalPages} onClick={() => setParams({ q, page: page + 1})}>Next</button>
+          onClick={() => setParams({ q, category, page: page + 1})}
         </nav>
       )}
     </main>

@@ -6,7 +6,7 @@ import User from "../models/User.js";
 import { requireAuth } from "../middleware/auth.js";
 
 const router = Router();
-const FIELDS = ["title", "content", "coverImage", "tags", "status"];
+const FIELDS = ["title", "category", "content", "coverImage", "tags", "status"];
 const PER_PAGE = 10;
 
 const pickFields = (body = {}) =>
@@ -19,8 +19,10 @@ const makeSlug = (title) => {
 
 // Loads the post and checks that the user is its author or an admin
 async function loadOwnPost(req, res, next) {
-  const post = mongoose.isValidObjectId(req.params.id) && (await Post.findById(req.params.id));
-  if (!post) return res.status(404).json({ message: "Post not found" });
+  const post = mongoose.isValidObjectId(req.params.id) && 
+    (await Post.findById(req.params.id));
+  if (!post) 
+    return res.status(404).json({ message: "Post not found" });
   const user = await User.findById(req.userId);
   if (!post.author.equals(req.userId) && user?.role !== "admin") {
     return res.status(403).json({ message: "You cannot change this post" });
@@ -32,6 +34,8 @@ async function loadOwnPost(req, res, next) {
 router.get("/", async (req, res) => {
   const page = Math.max(parseInt(req.query.page, 10) || 1, 1);
   const filter = { status: "published" };
+  if (req.query.category) 
+    filter.category = String(req.query.category);
   const q = typeof req.query.q === "string" ? req.query.q.trim() : "";
   if (q) {
     const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");

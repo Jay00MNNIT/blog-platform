@@ -78,6 +78,14 @@ export default function CreatePost() {
           placeholder="Title" 
           maxLength={150} required 
         />
+        <select name="category"
+                defaultValue={post?.category ?? "General"}>
+          <option>General</option>
+          <option>Tech</option>
+          <option>Travel</option>
+          <option>Food</option>
+          <option>Education</option>
+        </select>
         <input 
           name="coverImage" 
           type="url" 
