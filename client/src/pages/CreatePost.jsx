@@ -13,12 +13,16 @@ export default function CreatePost() {
   useEffect(() => {
     if (!slug) return;
     api("/posts/mine", {
-      headers: { Authorization: `Bearer ${localStorage.getItem("token")}`},
+      headers: { 
+        Authorization: `Bearer ${localStorage.getItem("token")}`
+      },
     })
       .then((data) => {
         const found = data.posts.find((p) => p.slug === slug);
-        if (found) setPost(found);
-        else setError("Post not found");
+        if (found) 
+          setPost(found);
+        else 
+          setError("Post not found");
       })
       .catch((err) => setError(err.message));
   });
@@ -51,22 +55,63 @@ export default function CreatePost() {
     }
   }
 
-  if (slug && !post) return <p>{error || "Loading..."}</p>;
+  if (slug && !post) 
+    return <p>{error || "Loading..."}</p>;
 
   return (
     <main>
-      <h1>{post ? "Edit post" : "New post"}</h1>
-      <form onSubmit={handleSubmit} style={{ display: "grid", gap: 12, maxWidth: 600, margin: "0 auto" }}>
-        <input name="title" defaultValue={post?.title} placeholder="Title" maxLength={150} required />
-        <textarea name="content" defaultValue={post?.content} placeholder="Write your post..." rows={10} required />
-        <input name="tags" defaultValue={post?.tags.join(", ")} placeholder="Tags, separated by commas" />
-        <select name="status" defaultValue={post?.status ?? "published"}>
-          <option value="published">Publish</option>
-          <option value="draft">Save as draft</option>
+      <h1>{
+            post ? "Edit post" : "New post"
+          }
+      </h1>
+      <form 
+        onSubmit={handleSubmit} 
+        style={{ 
+              display: "grid", 
+              gap: 12, 
+              maxWidth: 600,
+              margin: "0 auto" 
+              }}>
+        <input 
+          name="title" 
+          defaultValue={post?.title} 
+          placeholder="Title" 
+          maxLength={150} required 
+        />
+        <input 
+          name="coverImage" 
+          type="url" 
+          defaultValue={post?.coverImage} 
+          placeholder="Cover image link (optional)" 
+        />
+        <textarea 
+          name="content" 
+          defaultValue={post?.content} 
+          placeholder="Write your post..." rows={10} required 
+        />
+        <input 
+          name="tags" 
+          defaultValue={post?.tags.join(", ")}
+          placeholder="Tags, separated by commas" 
+        />
+        <select 
+          name="status" 
+          defaultValue={post?.status ?? "published"}
+        >
+          <option value="published">
+            Publish
+          </option>
+          <option value="draft">
+            Save as draft
+          </option>
         </select>
-        <button disabled={busy}>{busy ? "Saving..." : "Save post"}</button>
+        <button disabled={busy}>
+          {busy ? "Saving..." : "Save post"}
+        </button>
       </form>
-      {error && <p role="status">{error}</p>}
+      {error && <p role="status">
+        {error}
+      </p>}
     </main>
   );
 }
