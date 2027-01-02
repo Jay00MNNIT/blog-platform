@@ -50,7 +50,7 @@ export default function Comments({ post, user }) {
       {comments.map((c) => (
         <p key={c._id}>
           <strong>{c.author?.name ?? "Unknown"}:</strong> {c.text}{" "}
-          {user && (user.id === c.author?._id || user.id === post.author?._id) && (
+          {user && user.id === c.author?._id && (
             <button onClick={() => removeComment(c._id)}>Delete comment</button>
           )}
         </p>

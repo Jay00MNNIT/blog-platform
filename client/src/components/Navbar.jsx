@@ -9,6 +9,7 @@ export default function Navbar({ user, onLogout }) {
       padding: 16 
     }}>
       <Link to="/">Home</Link>
+      <Link to="/about">About</Link>
       {user ? (
         <>
           <Link to="/new">New post</Link>

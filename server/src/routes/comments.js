@@ -28,8 +28,8 @@ router.post("/post/:postId", requireAuth, async (req, res) => {
 router.delete("/:id", requireAuth, async (req, res) => {
   const comment = mongoose.isValidObjectId(req.params.id) && (await Comment.findById(req.params.id));
   if (!comment) return res.status(404).json({ message: "Comment not found" });
-  const [post, user] = await Promise.all([Post.findById(comment.post), User.findById(req.userId)]);
-  const allowed = comment.author.equals(req.userId) || post?.author.equals(req.userId) || user?.role === "admin";
+  const user = await User.findById(req.userId);
+  const allowed = comment.author.equals(req.userId) || user?.role === "admin";
   if (!allowed) return res.status(403).json({ message: "You cannot delete this comment" });
   await comment.deleteOne();
   res.json({ message: "Comment deleted" });

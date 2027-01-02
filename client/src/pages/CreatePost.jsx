@@ -27,6 +27,60 @@ export default function CreatePost() {
       .catch((err) => setError(err.message));
   });
 
+  async function uploadImage(e) {
+    const file = e.target.files[0];
+    const form = e.target.form;
+    if (!file) return;
+    if (file.size > 2 *1024 * 1024)
+      return setError("Image must be under 2 MB");
+    setBusy(true);
+    setError("");
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      body.append("upload_preset", "YOUR_PRESET_NAME");
+      const res = await fetch("https://api.cloudinary.com/v1_1/YOUR_CLOUD_NAME/image/upload", { method: "POST", body });
+      const data = await res.json();
+      if (!res.ok)
+        throw new Error(data.error?.message || "Upload failed");
+      form.coverImage.value = data.secure_url;
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function uploadImage(e) {
+    const file = e.target.files[0];
+    const form = e.target.form;
+    if (!file) return;
+    if (file.size > 2 * 1024 * 1024)
+      return setError("Image must be under 2 MB");
+    setBusy(true);
+    setError("");
+    try {
+      const body = new FormData();
+      body.append("file", file);
+      body.append("upload_preset", "Rhino");
+      const res = await fetch("https://api.cloudinary.com/v1_1/f_auto,q_auto/Rhino/image/upload",
+        {
+          method: "POST", body 
+        }
+      );
+      const data = await res.json();
+      if (!res.ok)
+        throw new Error(data.error?.message || "Upload failed");
+      form.coverImage.value = data.secure_url;
+    }
+      catch (err) {
+        setError(err.message);
+      }
+      finally{
+        setBusy(false);
+      }
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
@@ -91,6 +145,10 @@ export default function CreatePost() {
           type="url" 
           defaultValue={post?.coverImage} 
           placeholder="Cover image link (optional)" 
+        />
+        <input type="file"
+          accept="image/*"
+          onChange={uploadImage}
         />
         <textarea 
           name="content" 
